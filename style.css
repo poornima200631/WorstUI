@@ -1,0 +1,197 @@
+/* --- Basic Setup & Phase 3 Annoyances --- */
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    line-height: 1.6;
+    background: #f4f4f4;
+    color: #333;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='48' style='fill:black;font-size:24px;'><text y='50%'>🦟</text></svg>") 16 0, auto;
+    transition: font-size 0.2s ease-in-out;
+}
+
+.container {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    transition: opacity 0.5s ease-in-out, 
+                filter 0.5s ease-in-out,
+                clip-path 0.2s ease-out;
+}
+
+h1, h2 { text-align: center; }
+
+.control-group {
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    border: 1px dashed #ccc;
+    transition: border-radius 0.2s ease-in-out, 
+                transform 0.1s ease-in-out; /* For Chaos Mode */
+}
+
+/* ... (other input styles are the same) ... */
+label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+input[type="range"], input[type="text"], input[type="password"] { 
+    width: 100%; 
+    box-sizing: border-box; 
+    border: 2px solid #ccc;
+}
+nav { display: flex; justify-content: center; }
+nav a { 
+    padding: 10px 20px; 
+    margin: 0 5px; 
+    text-decoration: none; 
+    background: #007bff; 
+    color: white; 
+    border-radius: 5px; 
+    position: relative; 
+    transition: all 0.2s ease;
+}
+#brightnessOverlay { /* ... */ }
+.submit-container { position: relative; height: 100px; }
+#submitBtn { /* ... */ }
+#loadingSpinner { /* ... */ }
+@keyframes spin { /* ... */ }
+
+#cookieBanner { /* ... */ }
+#cookieBanner .buttons { /* ... */ }
+#cookieBanner button { /* ... */ }
+#cookieAccept { /* ... */ }
+#cookieDecline { /* ... */ }
+#chatbot { /* ... */ }
+#chatHeader { /* ... */ }
+#chatMessages { /* ... */ }
+#chatMessages p { /* ... */ }
+#chatMessages .user-msg { /* ... */ }
+#chatInput { /* ... */ }
+#chatInput input { /* ... */ }
+#chatInput button { /* ... */ }
+
+/* --- Mood Image Distraction (used by Chatbot) --- */
+#imageDistraction {
+    position: fixed;
+    z-index: 1000;
+    font-size: 200px;
+    pointer-events: none;
+    display: none; /* Hidden by default */
+    transition: transform 0.5s ease-out, color 0.5s ease;
+}
+
+/* --- NEW: Random shapes created by Mood Color slider --- */
+.random-shape {
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+    transition: transform 1s linear, opacity 1s linear; /* Smooth movement and fading */
+    animation: fadeAndMove 10s infinite alternate; /* Continuous movement */
+}
+
+/* Keyframes for continuous movement */
+@keyframes fadeAndMove {
+    0% { transform: translate(0vw, 0vh) rotate(0deg); opacity: 0.8; }
+    25% { transform: translate(70vw, 20vh) rotate(90deg); opacity: 0.6; }
+    50% { transform: translate(20vw, 80vh) rotate(180deg); opacity: 0.9; }
+    75% { transform: translate(90vw, 50vh) rotate(270deg); opacity: 0.5; }
+    100% { transform: translate(0vw, 0vh) rotate(360deg); opacity: 0.7; }
+}
+
+
+/* --- Worst UI Popup Page --- */
+#popupPage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #111;
+    color: #0f0; /* Green hacker text */
+    font-family: 'Courier New', Courier, monospace;
+    z-index: 9999;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    box-sizing: border-box;
+    overflow: hidden; /* Hide anything that goes outside */
+}
+#popupPage h2 { 
+    color: #f00; 
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px #f00;
+}
+.popup-text {
+    margin-bottom: 1.5rem;
+    color: #0fa; /* Slightly different green */
+    font-size: 1.1em;
+}
+
+.popup-form-group {
+    margin-bottom: 1.5rem;
+    width: 70%;
+    max-width: 400px;
+    text-align: center;
+    position: relative; /* For label movement */
+}
+.popup-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #0f0;
+    transition: transform 0.2s ease-out; /* For hover effect */
+}
+.popup-input {
+    width: 100%;
+    padding: 10px;
+    background: #222;
+    color: #0f0;
+    font-size: 1.2rem;
+    border: 1px solid #0f0;
+    box-sizing: border-box;
+    transition: all 0.2s ease-out; /* For hover effect */
+}
+
+.popup-submit-container {
+    position: relative;
+    height: 150px; /* Give room for button to move */
+    width: 70%;
+    max-width: 400px;
+    margin-top: 1rem;
+    border: 1px dashed #555;
+}
+#popupActionBtn {
+    position: absolute;
+    top: 40px;
+    left: calc(50% - 75px); /* Centered */
+    width: 150px;
+    padding: 1rem;
+    font-size: 1rem;
+    background: #f00;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease-out; /* For hover effect */
+}
+
+/* NEW: Style for the "Return to Main Page" button */
+#mainPageReturnBtn {
+    position: fixed; /* Fixed position so it's always there */
+    bottom: 20px;
+    left: 20px;
+    padding: 15px 25px;
+    background: #555; /* Neutral color */
+    color: #eee;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5em; /* Large */
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,255,0,0.5); /* Green glow */
+    transition: all 0.3s ease-in-out;
+    opacity: 0.8;
+    transform: rotate(7deg); /* Slightly tilted */
+}
+#mainPageReturnBtn:hover {
+    background: #777;
+    box-shadow: 0 0 20px rgba(0,255,0,0.8);
+    transform: rotate(-7deg) scale(1.1); /* Tilt and grow */
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Most Confusing Website Ever</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="brightnessOverlay"></div>
+    <div id="loadingSpinner"></div>
+
+    <div class="container">
+        <h1>This is Fine. Everything is Under Control.</h1>
+
+        <div class="control-group">
+            <h2>🔊 Master Volume</h2>
+            <label for="volumeSlider">This definitely controls the volume.</label>
+            <input type="range" id="volumeSlider" min="1" max="100" value="50">
+        </div>
+
+        <div class="control-group">
+            <h2>🧭 Site Navigation</h2>
+            <nav id="mainNav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a href="#services">Services</a>
+            </nav>
+        </div>
+
+        <div class="control-group">
+            <h2>🎨 Mood Color</h2>
+            <label for="colorSlider">What does this do? Who knows.</label>
+            <input type="range" id="colorSlider" min="0" max="10" value="0"> </div>
+
+        <div class="control-group">
+            <h2>📱 Enter Your Phone Number</h2>
+            <label for="phoneInput">We will not misuse this information.</label>
+            <input type="text" id="phoneInput" placeholder="Try typing '12345'">
+        </div>
+
+        <div class="control-group">
+            <h2>🎂 Select Your Birthday</h2>
+            <label>Day: <span id="dayValue">15</span></label>
+            <input type="range" id="daySlider" min="0" max="50" value="15">
+            <label>Month: <span id="monthValue">6</span></label>
+            <input type="range" id="monthSlider" min="10" max="100" value="100">
+            <label>Year: <span id="yearValue">1990</span></label>
+            <input type="range" id="yearSlider" min="1990" max="1991" value="1990" step="0.001">
+        </div>
+
+        <div class="control-group">
+            <h2>🔑 Create a Secure Password</h2>
+            <input type="password" id="passwordInput" placeholder="Enter password">
+            <small><strong>Rule:</strong> Your text will be scrambled automatically for "security".</small>
+        </div>
+
+        <div class="control-group">
+            <h2>✅ Submit Your Valuable Data</h2>
+            <div class="submit-container">
+                <button id="submitBtn">Submit</button>
+            </div>
+            </div>
+    </div>
+    
+    <div id="cookieBanner">
+        <h2>WE USE COOKIES. A LOT OF THEM.</h2>
+        <p>By clicking "Accept", you consent to our use of cookies. The "Decline" button is just for decoration.</p>
+        <div class="buttons">
+            <button id="cookieAccept">Accept</button>
+            <button id="cookieDecline">Decline</button>
+        </div>
+    </div>
+
+    <div id="chatbot">
+        <div id="chatHeader">🤖 Helpful Assistant</div>
+        <div id="chatMessages">
+            <p class="bot-msg">Hello! How can I... enlighten you today?</p>
+        </div>
+        <div id="chatInput">
+            <input type="text" id="userInput" placeholder="Ask a question...">
+            <button id="sendBtn">Send</button>
+        </div>
+    </div>
+
+    <div id="imageDistraction">👻</div> <div id="randomShapesContainer"></div> <div id="popupPage">
+        <h2>SYSTEM ERROR: 9001 - Please Verify Your Existence</h2>
+        <p class="popup-text" id="popupText1">Data corruption detected. Please fill out this form to proceed.</p>
+        
+        <div class="popup-form-group">
+            <label class="popup-label" for="popupInput1">Your Name (backwards):</label>
+            <input type="text" id="popupInput1" class="popup-input" placeholder="e.g., olleH">
+        </div>
+        
+        <div class="popup-form-group">
+            <label class="popup-label" for="popupInput2">Favorite Color (hex code):</label>
+            <input type="text" id="popupInput2" class="popup-input" placeholder="e.g., #FFFFFF">
+        </div>
+        
+        <div class="popup-submit-container">
+            <button id="popupActionBtn">Finalize Existence</button>
+        </div>
+
+        <button id="mainPageReturnBtn" style="display: none;">← Maybe Go Back?</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
